@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Medical Transcription</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <!-- Left panel: Live Transcription -->
+    <section class="panel">
+      <h2 class="panel-title">🎙️ Live Medical Transcription</h2>
+
+      <div class="toolbar">
+        <button id="startBtn" class="btn btn-primary">🎤 Start Mic</button>
+        <button id="stopBtn" class="btn btn-danger" disabled>■ Stop</button>
+        <button id="clearBtn" class="btn btn-outline">🗑 Clear</button>
+        <button id="saveBtn" class="btn btn-success" disabled>💾 Save Recording</button>
+      </div>
+
+      <div class="counters">
+        <span class="chip">📄 WORDS: <b id="wordCount">0</b></span>
+        <span class="chip">🔁 CHUNKS: <b id="chunkCount">0</b></span>
+      </div>
+
+      <div id="interim" class="interim-box" aria-live="polite"></div>
+
+      <textarea id="transcript" class="transcript-box"
+        placeholder="Transcribed text will appear here..."></textarea>
+
+      <p id="status" class="status">
+        🎛 Ready — click Start Mic and speak naturally. VAD will auto-chunk your speech.
+      </p>
+
+      <button id="processBtn" class="btn btn-process">⚡ Process Transcript with AI</button>
+    </section>
+
+    <!-- Right panel: AI Medical Summary -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">🧬 AI Medical Summary</h2>
+        <button id="clearSummaryBtn" class="btn btn-outline btn-sm">✕ Clear</button>
+      </div>
+
+      <div class="patient-row">
+        <p><b>Patient Name:</b> <span id="patientName">—</span></p>
+        <p><b>Age:</b> <span id="patientAge">—</span> &nbsp; <b>Gender:</b> <span id="patientGender">—</span></p>
+      </div>
+
+      <h3 class="section-label">📋 Clinical Summary</h3>
+      <textarea id="summaryBox" class="summary-box" readonly
+        placeholder="AI-generated clinical summary will appear here..."></textarea>
+
+      <h3 class="section-label">💬 Chief Complaints</h3>
+      <div id="complaints" class="tag-area empty">No complaints extracted yet</div>
+
+      <h3 class="section-label">🌡 Symptoms</h3>
+      <div id="symptoms" class="tag-area empty">No symptoms extracted yet</div>
+
+      <h3 class="section-label">📖 Medical History</h3>
+      <div id="history" class="tag-area empty">No history extracted yet</div>
+
+      <h3 class="section-label">🩺 Clinical Observations</h3>
+      <div id="observations" class="tag-area empty">No observations extracted yet</div>
+
+      <h3 class="section-label">🧠 Clinical Impression</h3>
+      <div id="impression" class="impression empty">No diagnosis inferred</div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
