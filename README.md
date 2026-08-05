@@ -35,15 +35,22 @@ Browser (HTML/CSS/JS)                     FastAPI backend (Python)
 ```
 
 - **ASR**: [faster-whisper](https://github.com/SYSTRAN/faster-whisper) running locally
-  (`base.en`, int8 on CPU) — no audio leaves the machine for transcription.
+  (`base.en`, int8 on CPU) — **completely free**, no API, no audio leaves the machine.
 - **VAD**: two layers — client-side energy VAD for chunking, plus Whisper's built-in
   Silero VAD filter server-side.
-- **LLM**: Anthropic Claude via the official Python SDK, using structured outputs
-  (Pydantic schema) so the summary is always valid JSON.
+- **LLM**: pluggable — the app auto-detects whichever provider is configured:
 
-## Setup
+  | Provider | Cost | Setup |
+  |---|---|---|
+  | **Groq** (recommended) | **Free** (free tier, no credit card) | free key from [console.groq.com](https://console.groq.com) |
+  | **Ollama** | **Free** (runs fully local, no key) | install from [ollama.com](https://ollama.com), `ollama pull llama3.2` |
+  | Anthropic Claude | Paid | `ANTHROPIC_API_KEY` |
 
-Requires Python 3.10+ and an Anthropic API key.
+  All providers return schema-validated JSON, so the summary panel always renders.
+
+## Setup (100% free)
+
+Requires Python 3.10+.
 
 ```bash
 # 1. Create a virtual environment and install dependencies
@@ -51,9 +58,11 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# 2. Configure the API key
+# 2. Configure the (free) LLM
 cp .env.example .env
-# edit .env and set ANTHROPIC_API_KEY=sk-ant-...
+# Get a FREE API key at https://console.groq.com (no credit card needed)
+# and set GROQ_API_KEY=... in .env
+#   — or install Ollama and run `ollama pull llama3.2` (no key needed at all)
 
 # 3. Run the server (first start downloads the Whisper model, ~75 MB)
 uvicorn backend.main:app --host 127.0.0.1 --port 8000
